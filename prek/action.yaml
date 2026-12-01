@@ -13,14 +13,18 @@ runs:
           exit 1
         fi
 
+    # 官方 prek-installer.sh 用匿名请求查 GitHub API，共享 runner IP 上容易被限流。
     - name: Install prek
+      uses: jaxxstorm/action-install-gh-release@v4.0.0
+      with:
+        repo: j178/prek
+        asset-name: prek-x86_64-unknown-linux-gnu.tar.gz
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+
+    - name: Check prek
       shell: bash
-      run: |
-        set -euo pipefail
-        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-        curl --proto '=https' --tlsv1.2 -LsSf https://github.com/j178/prek/releases/latest/download/prek-installer.sh | sh
-        command -v prek
-        prek --version
+      run: prek --version
 
     - uses: actions/cache@v6
       with:
