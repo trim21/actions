@@ -56,8 +56,8 @@ runs:
             govulncheck "$PACKAGES"
           fi
         }
-        scan >"$log" 2>&1
-        code=$?
+        code=0
+        scan >"$log" 2>&1 || code=$?
         cat "$log"
         {
           echo "log=$log"
